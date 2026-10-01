@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Lettre | Besty's Gift</title>
+    <script src="https://code.createjs.com/1.0.0/easeljs.min.js"></script>
+    <style>
+        :root {
+            color-scheme: dark;
+            --ink: #29213b;
+            --paper: #fff9ef;
+            --rose: #ffb7c8;
+            --violet: #15143e;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { min-height: 100%; margin: 0; }
+        #infiniteHeartsCanvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; background: transparent; }
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 15%, #304c9b 0, #111536 42%, #03040e 100%);
+            color: #fff;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: .7;
+            background-image: radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.5px);
+            background-size: 90px 82px;
+            pointer-events: none;
+        }
+
+        .letter-topbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px;
+        }
+
+        button {
+            min-height: 44px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 999px;
+            padding: 10px 16px;
+            background: rgba(15, 17, 55, .78);
+            color: #fff;
+            font: 700 .9rem Arial, sans-serif;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+
+        button:focus-visible { outline: 2px solid #ffd3e5; outline-offset: 3px; }
+
+        .letter-topbar, main { position: relative; z-index: 1; }
+        main { width: min(760px, calc(100% - 28px)); margin: 0 auto 50px; }
+        .heading { text-align: center; margin: 12px 0 24px; }
+        .eyebrow { color: #c6d7ff; font: .78rem Arial, sans-serif; letter-spacing: .35em; }
+        h1 { margin: 10px 0; font-size: clamp(2rem, 8vw, 3.7rem); text-shadow: 0 0 25px rgba(180, 201, 255, .35); }
+        .intro { color: #d8e2ff; font: 1rem/1.6 Arial, sans-serif; }
+
+        .envelope {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 190px;
+            margin: 0 auto 22px;
+            padding: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255,183,200,.84), rgba(137,139,255,.65));
+            box-shadow: 0 20px 60px rgba(0,0,0,.35), 0 0 35px rgba(255,183,200,.2);
+        }
+
+        .envelope::after {
+            content: "✦";
+            position: absolute;
+            top: 14px;
+            right: 20px;
+            color: rgba(255,255,255,.7);
+            font-size: 1.6rem;
+        }
+
+        .seal { font-size: 3rem; filter: drop-shadow(0 0 15px rgba(255,255,255,.5)); }
+        .letter-content {
+            display: none;
+            padding: clamp(24px, 5vw, 52px);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 8px;
+            background: var(--paper);
+            color: var(--ink);
+            box-shadow: 0 24px 70px rgba(0,0,0,.42);
+            animation: paperIn .7s ease both;
+        }
+        .letter-content.is-open { display: block; }
+        .letter-content p { margin: 0 0 1.25em; font-size: clamp(1rem, 2.2vw, 1.12rem); line-height: 1.78; }
+        .letter-content .salutation { font-weight: 700; color: #6c3c65; }
+        .signature { margin-top: 2em; color: #6c3c65; font-weight: 700; }
+        .message-gift { margin-top: 42px; padding: 28px 22px; border: 1px solid rgba(108,60,101,.22); border-radius: 16px; background: linear-gradient(135deg, rgba(255,234,241,.96), rgba(234,226,255,.96)); color: var(--ink); text-align: center; box-shadow: 0 14px 32px rgba(86,46,83,.16); }
+        .message-gift-ribbon { margin: -44px auto 10px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #6d78d8; color: #fff; font-size: 1.5rem; box-shadow: 0 5px 15px rgba(64,74,160,.28); }
+        .message-gift h2 { margin: 0 0 16px; font-size: 1.35rem; color: #59416f; }
+        .message-gift button { background: #59416f; }
+        .message-gift-content { display: none; margin-top: 20px; padding-top: 18px; border-top: 1px dashed rgba(89,65,111,.3); }
+        .message-gift-content.is-open { display: block; animation: paperIn .5s ease both; }
+        .message-gift-content p { margin-bottom: 16px; font-weight: 700; line-height: 1.55; }
+        .message-actions { position: relative; min-height: 72px; display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+        .message-actions button { min-width: 90px; }
+        .message-actions button:last-child { background: #7c6ad1; }
+        #messageNo { position: absolute; left: 50%; top: 0; transform: translateX(58px); }
+        .message-response { min-height: 1.4em; color: #6c3c65; font-weight: 400 !important; }
+        .open-button { margin-top: 14px; background: #29213b; }
+        @keyframes paperIn { from { opacity: 0; transform: translateY(20px) scale(.98); } to { opacity: 1; transform: none; } }
+        @media (max-width: 560px) { .letter-topbar { padding: 12px; } .letter-content { padding: 24px 20px; } }
+    </style>
+</head>
+<body>
+    <canvas id="infiniteHeartsCanvas" aria-hidden="true"></canvas>
+    <nav class="letter-topbar">
+        <button type="button" id="letterHub">⌂ Hub</button>
+        <button type="button" id="letterReveal">Ouvrir la lettre</button>
+    </nav>
+
+    <main>
+        <header class="heading">
+            <div class="eyebrow">BESTY'S GIFT</div>
+            <h1>Une lettre pour toi 💌</h1>
+            <p class="intro">Pas de grand discours trop sérieux. Enfin... pas tout de suite.</p>
+        </header>
+
+        <section class="envelope" id="envelope" aria-label="Enveloppe fermée">
+            <div class="seal">💌</div>
+            <button class="open-button" type="button" id="envelopeButton">Ouvrir ton cadeau</button>
+        </section>
+
+        <article class="letter-content" id="letterContent">
+            <p class="salutation">Mon cher meilleur ami,</p>
+            <p>Bon... déjà, joyeux anniversaire. 🎂</p>
+            <p>Je pourrais commencer par un magnifique discours rempli de grandes phrases philosophiques sur l’amitié, la vie, le destin et toutes ces choses très sérieuses... mais connaissant la personne à qui je parle, je pense qu’on va éviter de faire semblant pendant trop longtemps. 😂</p>
+            <p>Aujourd’hui, c’est ton anniversaire, et même si je vais probablement passer une partie de mon temps à te rappeler que tu vieillis, je voulais prendre le temps de te dire quelque chose de beaucoup plus important : je suis vraiment contente de t’avoir dans ma vie.</p>
+            <p>Il y a les personnes qu’on apprécie, puis celles qui prennent une place complètement naturelle dans notre quotidien. Celles avec qui on peut parler de tout et de rien, rire pour des choses stupides, se taquiner sans raison et simplement être là. Et toi, tu es devenu une de ces personnes.</p>
+            <p>Je ne sais même pas à quel moment tu es passé du stade de « pote » à « bon maintenant t’es officiellement coincé dans ma vie », mais le processus a clairement eu lieu. 😂 Et franchement, je ne vais pas m’en plaindre.</p>
+            <p>Ce que j’apprécie le plus chez toi, c’est que tu es toi-même : avec tes qualités, tes défauts, tes moments incroyablement raisonnables et tes décisions qui font sérieusement réfléchir. 😂 C’est justement ça qui rend notre amitié vraie.</p>
+            <p>Je peux être moi-même avec toi. Je peux raconter n’importe quoi, parler de choses sérieuses, faire des blagues nulles, te taquiner, te raconter mes problèmes ou simplement venir parler sans réfléchir à chaque mot. Et ça, c’est précieux.</p>
+            <p>Je veux que tu saches que je suis fière de la personne que tu es et de celle que tu es en train de devenir. Je veux te voir réussir, accomplir les choses dont tu rêves et devenir la personne que tu veux être.</p>
+            <p>La vie nous emmènera sûrement chacun vers nos projets, nos études, nos problèmes et nos réussites. Mais j’espère qu’au milieu de tout ça, notre amitié restera là. Et je compte bien continuer à te rappeler toutes les choses ridicules que tu faisais avant de devenir quelqu’un de beaucoup trop important. Tu ne seras jamais totalement débarrassé de moi. 😭</p>
+            <p>Merci pour les discussions, les rires, les conseils, les moments où tu as été là, les conversations complètement inutiles qui finissent quand même par devenir mes meilleurs souvenirs, et toutes les fois où tu m’as supportée alors que je devais probablement être insupportable.</p>
+            <p>On ne réalise pas toujours la chance qu’on a d’avoir certaines personnes autour de soi. Puis parfois on s’arrête deux secondes et on se dit : « En fait, cette personne compte énormément pour moi. » Et c’est exactement ce que je ressens pour toi.</p>
+            <p>Alors pour ton anniversaire, je te souhaite de réussir dans tout ce que tu entreprendras, de rencontrer de bonnes personnes, de vivre des moments mémorables, de rire jusqu’à avoir mal au ventre et de ne jamais perdre cette partie de toi qui fait que tu es toi.</p>
+            <p>Et évidemment, je te souhaite aussi beaucoup de patience... parce qu’avoir une meilleure amie comme moi demande quand même énormément de courage. 😂</p>
+            <p>Bref. Joyeux anniversaire à toi. Merci d’être entré dans ma vie et d’y avoir pris une place aussi importante. Je suis vraiment reconnaissante de t’avoir comme meilleur ami.</p>
+            <p>Maintenant que tu as lu tout ça, tu peux arrêter de faire semblant d’être ému et retourner explorer ton cadeau. 😭</p>
+            <p class="signature">Profite de ta journée.<br><br>Tu es officiellement condamné à me supporter encore pendant très longtemps.<br><br>Joyeux anniversaire, meilleur ami. ❤️</p>
+
+            <section class="message-gift" id="messageGift">
+                <div class="message-gift-ribbon" aria-hidden="true">✦</div>
+                <h2>Un dernier petit cadeau</h2>
+                <button type="button" id="messageGiftButton">Ouvrir la boîte</button>
+                <div class="message-gift-content" id="messageGiftContent" aria-live="polite">
+                    <p>Alors pour toute ces raisons veut tu m'épousé (appuie sur non je suis sérieuse🌚)</p>
+                    <div class="message-actions">
+                        <button type="button" id="messageYes">Oui</button>
+                        <button type="button" id="messageNo">Non</button>
+                    </div>
+                    <p class="message-response" id="messageResponse"></p>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <script>
+        const content = document.getElementById('letterContent');
+        const envelope = document.getElementById('envelope');
+        const revealButtons = [document.getElementById('letterReveal'), document.getElementById('envelopeButton')];
+        function openLetter() {
+            content.classList.add('is-open');
+            envelope.style.display = 'none';
+            document.getElementById('letterReveal').textContent = 'Lettre ouverte';
+            content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        revealButtons.forEach((button) => button.addEventListener('click', openLetter));
+        document.getElementById('letterHub').addEventListener('click', () => {
+            window.location.href = './index.html?hub=1';
+        });
+    </script>
+    <script src="./assets/infinite-hearts/script.js"></script>
+    <script>
+        const messageGiftButton = document.getElementById('messageGiftButton');
+        const messageGiftContent = document.getElementById('messageGiftContent');
+        const messageResponse = document.getElementById('messageResponse');
+        const messageNo = document.getElementById('messageNo');
+        const messageYes = document.getElementById('messageYes');
+
+        messageGiftButton.addEventListener('click', () => {
+            messageGiftContent.classList.add('is-open');
+            messageGiftButton.textContent = 'Boîte ouverte';
+        });
+        function escapeNoButton(event) {
+            event.preventDefault();
+            const area = messageNo.parentElement;
+            const maxX = Math.max(0, area.clientWidth - messageNo.offsetWidth);
+            const maxY = Math.max(0, area.clientHeight - messageNo.offsetHeight);
+            messageNo.style.left = `${Math.random() * maxX}px`;
+            messageNo.style.top = `${Math.random() * maxY}px`;
+        }
+        messageNo.addEventListener('pointerenter', escapeNoButton);
+        messageNo.addEventListener('pointerdown', escapeNoButton);
+        messageYes.addEventListener('click', () => {
+            messageResponse.textContent = "tu vois tu pouvais pas m'échaper";
+        });
+    </script>
+</body>
+</html>

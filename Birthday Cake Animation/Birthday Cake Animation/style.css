@@ -1,0 +1,285 @@
+@import url(https://fonts.googleapis.com/css?family=Lato:300italic);
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 35%, #321d57 0%, #100d2c 48%, #03040f 100%);
+  overflow: hidden;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  background-image: radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.5px);
+  background-size: 92px 84px;
+}
+
+.cake-topbar {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cake-topbar button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  background: rgba(18, 16, 55, .75);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.cake-topbar button:focus-visible {
+  outline: 2px solid #ffd3e5;
+  outline-offset: 3px;
+}
+
+.cake-progress {
+  position: fixed;
+  z-index: 20;
+  top: 78px;
+  left: 18px;
+  right: 18px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: rgba(255,255,255,.18);
+}
+
+#cakeProgressFill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #79a8ff, #ffb4d2, #fff);
+  box-shadow: 0 0 12px #ffb4d2;
+}
+
+#cake {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: min(420px, 84vw);
+  height: min(850px, 82vh);
+  aspect-ratio: 2 / 5;
+  object-fit: contain;
+  margin: 7vh auto 0;
+}
+
+/* ============================================== Candle
+*/
+
+.birthday-candles {
+  position: absolute;
+  top: 228px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  transform: translate(-50%, -8px);
+  backface-visibility: hidden;
+  animation: candlesIn 500ms 7.1s ease-out forwards;
+}
+
+.number-candle {
+  position: relative;
+  width: 24px;
+  height: 64px;
+  color: #fff8dc;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255, 205, 80, .7);
+}
+
+.number {
+  position: relative;
+  z-index: 1;
+}
+
+.number-wick {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 2px;
+  height: 9px;
+  background: #f5d897;
+  transform: translateX(-50%);
+}
+
+.number-flame {
+  position: absolute;
+  z-index: 2;
+  top: -25px;
+  left: 50%;
+  width: 10px;
+  height: 19px;
+  border-radius: 100% 0 100% 100%;
+  background: rgba(255, 222, 89, .9);
+  box-shadow: 0 0 22px 8px rgba(255, 173, 44, .35);
+  transform: translateX(-50%) rotate(45deg);
+  opacity: 0;
+  animation: numberFlame 1.15s 7.55s ease-in-out infinite;
+}
+
+@keyframes numberFlame {
+  0%, 100% { opacity: .75; transform: translateX(-50%) rotate(45deg) scale(.9); }
+  50% { opacity: 1; transform: translateX(-50%) rotate(40deg) scale(1.12); }
+}
+
+@keyframes candlesIn {
+  from { transform: translate(-50%, -300px); }
+  to { transform: translate(-50%, -8px); }
+}
+
+.velas {
+  position: absolute;
+  top: 228px;
+  left: 50%;
+  margin-left: -2.4px;
+  margin-top: -8.33333333px;
+  width: 5px;
+  height: 35px;
+  transform: translateY(-300px);
+  backface-visibility: hidden;
+  animation: in 500ms 6s ease-out forwards;
+}
+.velas:after,
+.velas:before {
+  background: rgba(255, 0, 0, 0.4);
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2.22222222px;
+}
+.velas:after {
+  top: 25%;
+  left: 0;
+}
+.velas:before {
+  top: 45%;
+  left: 0;
+}
+
+/* ============================================== Fire
+*/
+
+.fuego {
+  border-radius: 100%;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  margin-left: -2.6px;
+  width: 6.66666667px;
+  height: 18px;
+}
+.fuego:nth-child(1) {
+  animation: fuego 2s 6.5s infinite;
+}
+.fuego:nth-child(2) {
+  animation: fuego 1.5s 6.5s infinite;
+}
+.fuego:nth-child(3) {
+  animation: fuego 1s 6.5s infinite;
+}
+.fuego:nth-child(4) {
+  animation: fuego 0.5s 6.5s infinite;
+}
+.fuego:nth-child(5) {
+  animation: fuego 0.2s 6.5s infinite;
+}
+
+/* ============================================== Animation Fire
+*/
+
+@keyframes fuego {
+  0%, 100% {
+    background: rgba(254, 248, 97, 0.5);
+    box-shadow: 0 0 40px 10px rgba(248, 233, 209, 0.2);
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    background: rgba(255, 50, 0, 0.1);
+    box-shadow: 0 0 40px 20px rgba(248, 233, 209, 0.2);
+    transform: translateY(-20px) scale(0);
+  }
+}
+
+@keyframes in {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.text {
+  color: #8b6a60;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  font-style:italic;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  h1 {
+    font-size: 1.4em;
+  }
+}
+
+/* ============================================== Sound Button
+*/
+
+#soundBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 30px;
+  background: #8b6a60;
+  color: #fefae9;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9em;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#soundBtn:hover {
+  background: #a88679;
+  transform: scale(1.05);
+}
+
+@media (max-width: 620px) {
+  #cake {
+    width: min(330px, 84vw);
+    height: min(680px, 76vh);
+    margin-top: 12vh;
+  }
+
+  .birthday-candles {
+    transform: translate(-50%, -8px) scale(.88);
+  }
+
+  .text h1 {
+    font-size: 1.25rem;
+  }
+}

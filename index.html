@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080d2b">
+  <title>Besty's Gift</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <!-- Première étape : animation interactive de la flèche et de l'étoile. -->
+  <section id="arrowHeartPrelude" class="arrow-heart-prelude" aria-label="Animation interactive de la flèche et de l'étoile">
+    <iframe id="interactivePreludeFrame" title="Animation de la flèche, de l'étoile et de l'arbre" src="./assets/interactive-birthday/index.html"></iframe>
+    <button id="arrowHeartContinue" class="prelude-button" type="button">Continuer ✦</button>
+  </section>
+
+  <!-- L'arbre reste visible dans l'iframe derrière cette couverture anniversaire. -->
+  <section id="birthdayPrelude" class="birthday-prelude" aria-hidden="true">
+    <div class="birthday-bunting" aria-hidden="true"><span>✦</span><span>★</span><span>✦</span><span>★</span><span>✦</span></div>
+    <div class="cover-content">
+      <div class="cover-bear-wrap" aria-hidden="true">
+        <img class="cover-balloon balloon-left" src="./assets/birthday/balloon1.png" alt="">
+        <img class="cover-balloon balloon-right" src="./assets/birthday/balloon2.png" alt="">
+        <img class="cover-bear" src="./assets/birthday/img.png" alt="Ours avec son gâteau d'anniversaire">
+      </div>
+      <div class="cover-copy">
+        <p class="prelude-kicker">UNE PETITE SURPRISE POUR TOI</p>
+        <h1 class="prelude-title"><span>Happy</span><strong>Birthday</strong></h1>
+        <p class="prelude-subtitle">La mission spéciale de ta meilleure amie va commencer.</p>
+        <button id="preludeContinue" class="prelude-button cover-continue" type="button">Continuer ✨</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Petit défi d'amitié avant la séquence Polaris. -->
+  <section id="friendshipChallenge" class="friendship-challenge" aria-hidden="true">
+    <div class="challenge-card">
+      <div class="challenge-sparkle" aria-hidden="true">✦ ✧ ✦</div>
+      <p class="challenge-kicker">PETIT TEST ENTRE BESTIES</p>
+      <h2 id="challengeQuestion">Avoue que c'est le meilleur cadeau que t'es jamais reçue de ta vie 😏</h2>
+      <p id="challengeResponse" class="challenge-response" aria-live="polite"></p>
+      <div class="challenge-buttons">
+        <button id="challengeYes" type="button">Oui t la meilleure</button>
+        <button id="challengeNo" type="button">refuse si tu l'ose (fais le vrm tu verras)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Séquence Polaris avec ses phrases, puis accès libre aux cadeaux. -->
+  <div id="welcomeOverlay" class="welcome-overlay">
+    <div class="birthday-bunting" aria-hidden="true"><span>★</span><span>✦</span><span>★</span><span>✦</span><span>★</span><span>✦</span><span>★</span></div>
+    <div class="welcome-card">
+      <div class="welcome-content">
+        <div class="friendship-orbit" aria-hidden="true">
+          <span class="orbit-star orbit-star-one">✦</span><span class="orbit-star orbit-star-two">✧</span><span class="orbit-star orbit-star-three">✦</span><span class="orbit-core">✦</span>
+        </div>
+        <div class="birthday-party-art" aria-hidden="true">
+          <img class="party-balloon party-balloon-one" src="./assets/birthday/balloon1.png" alt="">
+          <img class="party-balloon party-balloon-two" src="./assets/birthday/balloon2.png" alt="">
+          <img class="birthday-bear" src="./assets/birthday/img.png" alt="">
+        </div>
+        <p class="welcome-kicker">POLARIS · BESTY'S GIFT</p>
+        <p id="welcomeMessage" class="welcome-message is-visible">Breffff☆*: .｡. o(≧▽≦)o .｡.:*☆</p>
+        <p class="welcome-instruction">Click anywhere on this starry screen to continue... ✨</p>
+        <button id="startButton" class="start-button" type="button" hidden>Start</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="friendshipLoader" class="friendship-loader" aria-hidden="true">
+    <div class="friendship-loader-mark">✦</div><p>La constellation se prépare...</p>
+  </div>
+
+  <section id="introOverlay" class="intro-overlay">
+    <div class="intro-card">
+      <p class="hub-kicker">BESTY'S GIFT</p>
+      <h1 class="intro-title">Quatre cadeaux t'attendent ✨</h1>
+      <p class="intro-subtitle">Choisis ton voyage, dans l'ordre que tu veux.</p>
+      <div class="gift-grid">
+        <button class="gift-card gift-card-galaxy" id="galaxyGift" type="button" aria-label="Découvrir un cadeau mystère">
+          <span class="gift-reveal"><span class="gift-icon">🌌</span><span class="gift-name">La Galaxie</span><span class="gift-description">Retrouve Polaris, ses étoiles et sa musique.</span><span class="gift-action">Explorer</span></span>
+        </button>
+        <button class="gift-card gift-card-cake" id="cakeGift" type="button" aria-label="Découvrir un cadeau mystère">
+          <span class="gift-reveal"><span class="gift-icon">🎂</span><span class="gift-name">Le Gâteau</span><span class="gift-description">Une célébration animée avec deux bougies.</span><span class="gift-action">Ouvrir</span></span>
+        </button>
+        <button class="gift-card gift-card-letter" id="letterGift" type="button" aria-label="Découvrir un cadeau mystère">
+          <span class="gift-reveal"><span class="gift-icon">💌</span><span class="gift-name">La Lettre</span><span class="gift-description">Quelques mots sincères, drôles et rien que pour toi.</span><span class="gift-action">Lire</span></span>
+        </button>
+        <button class="gift-card gift-card-black-hole" id="blackHoleGift" type="button" aria-label="Découvrir un cadeau mystère">
+          <span class="gift-reveal"><span class="gift-icon">🕳️</span><span class="gift-name">Galaxie interactive</span><span class="gift-description">Fais tourner le trou noir, change ses thèmes et déclenche ses effets.</span><span class="gift-action">Manipuler</span></span>
+        </button>
+      </div>
+      <button id="restartExperience" class="restart-button" type="button">↻ Recommencer depuis le début</button>
+    </div>
+  </section>
+
+  <section id="blackHoleExperience" class="black-hole-experience" aria-hidden="true">
+    <button id="closeBlackHole" class="black-hole-close" type="button">← Retour au hub</button>
+    <iframe id="blackHoleFrame" title="Galaxie interactive et trou noir" src="./assets/galactic-black-hole/index.html"></iframe>
+  </section>
+
+  <canvas class="webgl"></canvas>
+  <div id="subtitleContainer" class="subtitle-container"></div>
+  <div id="sessionTimer" class="session-timer">00:00</div>
+  <div id="progressBarContainer" class="progress-bar-container"><div id="progressBarFill" class="progress-bar-fill"></div></div>
+  <div id="gameUI" class="game-ui"><button id="hubBtn" type="button" aria-label="Retourner au hub">⌂</button><button id="pauseBtn" type="button">⏸️</button></div>
+  <div id="pauseMenu" class="pause-menu"><div class="pause-box">
+    <h1>PAUSE</h1><button id="resumeGame">▶ Continuer</button><button id="saveGame">💾 Sauvegarder</button><button id="loadGame">📂 Charger</button><button id="settingsMenu">⚙ Paramètres</button><button id="historyMenu">📖 Historique</button><button id="subtitleMenu">💬 Sous-titres</button><button id="galleryMenu">🖼 Galerie</button><button id="quitGame">🚪 Quitter</button>
+  </div></div>
+  <div id="settingsPanel" class="settings-panel"><div class="settings-box">
+    <h1>⚙️ PARAMÈTRES</h1>
+    <div class="setting"><label>Volume général</label><input type="range" id="masterVolume" min="0" max="100" value="25"></div>
+    <div class="setting"><label>Musique</label><input type="range" id="musicVolume" min="0" max="100" value="25"></div>
+    <div class="setting"><label>Vitesse du texte</label><input type="range" id="textSpeed" min="1" max="10" value="5"></div>
+    <div class="setting"><label>Taille du texte</label><input type="range" id="textSize" min="14" max="40" value="24"></div>
+    <div class="setting"><label><input type="checkbox" id="subtitleCheck"> Sous-titres</label></div>
+    <div class="setting"><label><input type="checkbox" id="fullscreenCheck"> Plein écran</label></div>
+    <button id="closeSettings">Fermer</button>
+  </div></div>
+  <script src="./script.js"></script>
+</body>
+</html>
