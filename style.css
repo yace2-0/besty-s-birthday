@@ -1279,3 +1279,32 @@ body
     cursor: pointer;
     font-size: 16px;
 }
+@media (hover: none) and (pointer: coarse) {
+  .gift:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hub {
+    width: min(820px, 100%);
+  }
+  .gifts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .gift {
+    min-height: 195px;
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+  .gift,
+  #restart {
+    transition: none;
+  }
+}
